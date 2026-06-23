@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Engineering Intelligence Hub — upload engineering PDFs and ask questions using RAG with Gemini.">
+
+    <title>Engineering Intelligence Hub</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== UPLOAD OVERLAY SPINNER ===== -->
+    <div id="uploadOverlay" class="upload-overlay hidden">
+        <div class="overlay-card">
+            <div class="spinner"></div>
+            <p id="overlayMessage">Uploading &amp; indexing documents…</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <h2>⚡ Knowledge Base</h2>
+
+            <!-- Upload Card -->
+            <div
+                class="upload-card"
+                id="dropZone"
+            >
+                <div class="upload-icon" id="dropIcon">📁</div>
+
+                <h3>Upload Documents</h3>
+
+                <p id="dropHint">Drop PDFs here or click to browse</p>
+
+                <input
+                    type="file"
+                    id="pdfInput"
+                    multiple
+                    accept=".pdf"
+                >
+
+                <button id="uploadBtn">
+                    + Add Documents
+                </button>
+
+            </div>
+
+            <!-- Upload status message -->
+            <div id="uploadStatus"></div>
+
+            <!-- Document list — populated by JS -->
+            <div id="documentList"></div>
+
+        </aside>
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main">
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <h1>Engineering Intelligence Hub</h1>
+
+                <p>
+                    AI-powered knowledge retrieval for engineering documents,
+                    books, repositories and technical systems.
+                </p>
+
+                <!-- STATS -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3 id="chunkCount">—</h3>
+                        <p>Chunks Indexed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="docCount">—</h3>
+                        <p>Documents</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Gemini</h3>
+                        <p>Powered AI</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ASK BAR -->
+            <div class="question-box">
+
+                <input
+                    type="text"
+                    id="questionInput"
+                    placeholder="Ask anything about your knowledge base…"
+                    autocomplete="off"
+                >
+
+                <button id="askBtn" title="Ask question">➜</button>
+
+            </div>
+
+            <!-- CHAT -->
+            <div id="chatContainer">
+
+                <div class="bot-message">
+                    <h3>🤖 Engineering AI</h3>
+                    <p>Ask a question to start chatting with your knowledge base.</p>
+                </div>
+
+            </div>
+
+            <!-- SOURCES -->
+            <div id="sourcesBox">
+
+                <h2>📌 Sources</h2>
+
+                <div id="sourceCards">
+                    <div class="source-card">
+                        <strong>No sources yet</strong>
+                        <p>Ask a question to see document references.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
